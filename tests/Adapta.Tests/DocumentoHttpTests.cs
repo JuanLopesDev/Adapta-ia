@@ -11,7 +11,7 @@ namespace Adapta.Tests;
 
 public sealed class DocumentoHttpTests(PortalFixture portal) : IClassFixture<PortalFixture>
 {
-    private static async Task<HttpResponseMessage> Upload(HttpClient cliente, string nome, byte[] bytes)
+    internal static async Task<HttpResponseMessage> Upload(HttpClient cliente, string nome, byte[] bytes)
     {
         using var form = new MultipartFormDataContent();
         form.Add(new StringContent(await TokenAsync(cliente, "/Documentos/Enviar")), "__RequestVerificationToken");
@@ -100,7 +100,7 @@ public sealed class DocumentoHttpTests(PortalFixture portal) : IClassFixture<Por
         var tela = envio.Headers.Location!.OriginalString;
         var id = Guid.Parse(tela.Split('/')[^1]);
         var campos = new Dictionary<string, string> {
-            ["Perfil"] = perfil, ["DocumentoId"] = id.ToString(), ["SolicitacaoId"] = Guid.NewGuid().ToString(),
+            ["UsarIa"] = "false", ["Perfil"] = perfil, ["DocumentoId"] = id.ToString(), ["SolicitacaoId"] = Guid.NewGuid().ToString(),
             ["LeituraAmpla"] = "true", ["EspacoResposta"] = "true", ["ComandosDiretos"] = "true"
         };
         if (perfil == "TEA") campos["NivelSuporte"] = "3";

@@ -54,6 +54,11 @@ builder.Services.AddAuthorization(options =>
 builder.Services.AddScoped<GestaoUsuariosService>();
 builder.Services.AddScoped<IContaService, ContaService>();
 builder.Services.AddScoped<PortalDocenteService>();
+builder.Services.AddHttpClient<AdaptadorGemini>(client =>
+{
+    client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/v1beta/");
+    client.Timeout = TimeSpan.FromMinutes(10);
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddScoped<AdaptacaoService>();
 builder.Services.AddSingleton<IDocumentStorageService, DocumentStorage>();
 builder.Services.AddSingleton<LeitorDocumento>();

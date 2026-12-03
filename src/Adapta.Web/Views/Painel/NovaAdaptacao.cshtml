@@ -28,7 +28,7 @@
         </form>
     </section>
 } else {
-    <form asp-action="Gerar" method="post" class="cartao ficha mb-3">
+    <form id="geracao" asp-action="Gerar" method="post" class="cartao ficha mb-3">
         <h2>Ajustar os apoios</h2><p>@doc!.Nome · @PerfisAvaliacao.Nome(Model.Perfil!)</p>
         <input asp-for="DocumentoId" type="hidden" /><input asp-for="Perfil" type="hidden" />
         <input asp-for="SolicitacaoId" type="hidden" />
@@ -39,6 +39,15 @@
             @for (int i = 1; i <= 3; i++) { <option value="@i">Nível @i</option> }
         </select>
         }
+        <div class="form-check mb-3"><input class="form-check-input" asp-for="UsarIa" /><label class="form-check-label" asp-for="UsarIa">Adaptar o conteúdo com a API Google Gemini</label></div>
+        <label asp-for="Necessidades">Necessidades individuais para orientar a IA</label>
+        <textarea asp-for="Necessidades" maxlength="1000" class="form-control mb-3" placeholder="Ex.: usa comunicação alternativa e acompanha melhor comandos em linhas separadas. Omita nomes e dados de identificação."></textarea>
+        <details class="mb-3"><summary>Autorizar um ajuste específico de complexidade</summary>
+            <label asp-for="NumeroAutorizado">Número da questão autorizada</label>
+            <input asp-for="NumeroAutorizado" maxlength="100" class="form-control mb-2" />
+            <label asp-for="AutorizacaoComplexidade">Descreva o ajuste autorizado e o objetivo que deve ser preservado. Em branco, a IA deve manter a exigência original.</label>
+            <textarea asp-for="AutorizacaoComplexidade" maxlength="500" class="form-control"></textarea>
+        </details>
         <fieldset><legend class="h5">Apoios de apresentação</legend>
             <p>Escolha de acordo com a tarefa e com os recursos que o estudante costuma usar.</p>
             <div class="form-check"><input class="form-check-input" asp-for="LeituraAmpla" /><label class="form-check-label" asp-for="LeituraAmpla">Ampliar o texto e o espaçamento entre questões e alternativas</label></div>
@@ -48,6 +57,7 @@
         </fieldset>
 
         <div class="d-flex align-items-center gap-3 flex-wrap mt-3">
+            <p id="andamento-geracao" role="status" class="w-100 mb-0" hidden>Preparando a versão para revisão. A análise por IA pode levar alguns minutos.</p>
             <button class="btn btn-primary">Gerar adaptação</button>
             <a asp-action="NovaAdaptacao" asp-route-documentoId="@doc.Id">Voltar ao perfil</a>
         </div>
@@ -59,4 +69,4 @@
     </ul></section>
 }
 
-@section Scripts { @if (etapa == 1) { <script type="module" src="~/js/upload.js" asp-append-version="true"></script> } }
+@section Scripts { <script type="module" src="~/js/nova-adaptacao.js" asp-append-version="true"></script> @if (etapa == 1) { <script type="module" src="~/js/upload.js" asp-append-version="true"></script> } }
