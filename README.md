@@ -2,9 +2,9 @@
 
 Plataforma web para professores revisarem e adaptarem a apresentação de avaliações escolares em PDF ou DOCX.
 
-O MVP apoia avaliações destinadas a estudantes com **Autismo (TEA)** e **Dislexia**. O professor envia a prova, confere a extração, escolhe os apoios, compara o resultado e aprova a versão antes de baixar o PDF.
+O MVP apoia avaliações destinadas a estudantes com **Autismo (TEA)**, **Dislexia** e **TDAH**. O professor envia a prova, confere a extração, escolhe os apoios, compara o resultado e aprova a versão antes de baixar o PDF.
 
-> A versão atual executa adaptações locais de apresentação. Ela ainda não utiliza uma API ou modelo externo de inteligência artificial.
+> A geração usa a API Google Gemini, chamada pelo servidor ASP.NET. O professor também pode escolher apenas os ajustes locais de apresentação.
 
 ## Funcionalidades
 
@@ -16,7 +16,7 @@ O MVP apoia avaliações destinadas a estudantes com **Autismo (TEA)** e **Disle
 - Validação de tipo, tamanho e integridade dos arquivos
 - Extração de questões, alternativas, instruções e textos de apoio
 - Revisão manual da extração antes da adaptação
-- Perfil de adaptação para TEA e Dislexia
+- Perfil de adaptação para TEA, Dislexia e TDAH
 - Apoios de apresentação escolhidos pelo professor
   - leitura ampliada e espaçamento
   - comandos mais diretos
@@ -43,7 +43,7 @@ O MVP apoia avaliações destinadas a estudantes com **Autismo (TEA)** e **Disle
 
 ```text
 Professor → envia PDF ou DOCX → revisa conteúdo extraído
-          → escolhe perfil e apoios → compara a adaptação
+          → informa necessidades e apoios → IA propõe ajustes → compara a adaptação
           → aprova → baixa o PDF adaptado
 ```
 
@@ -106,11 +106,21 @@ Acesse [http://localhost:5236/Conta/Entrar](http://localhost:5236/Conta/Entrar).
 
 No ambiente de desenvolvimento, sem um host SMTP configurado, os e-mails de recuperação são gravados em `%LOCALAPPDATA%\Adapta\Emails`.
 
-## Estado da integração com IA
+## Configurar a inteligência artificial no laboratório
 
-O projeto possui uma base pedagógica em `KnowledgeBase`, estruturada para uso futuro com recuperação de trechos e geração assistida por IA. Ela reúne orientações sobre TEA, Dislexia, Desenho Universal para Aprendizagem e revisão docente.
+Crie uma chave no [Google AI Studio](https://aistudio.google.com/apikey). No Visual Studio, clique com o botão direito em **Adapta.Web → Gerenciar Segredos do Usuário** e acrescente a propriedade ao JSON, preservando as demais:
 
-Ainda não há API, chave, modelo generativo ou RAG integrado à aplicação. Atualmente, a adaptação usa regras locais controladas e mostra ao professor os comandos efetivamente ajustados.
+```json
+{
+  "Gemini:ApiKey": "SUA_CHAVE"
+}
+```
+
+Em hospedagem, configure o segredo `GEMINI_API_KEY` no servidor. O modelo padrão é `gemini-3.1-flash-lite`; para trocar, configure `Gemini__Modelo`. A geração requer internet e cota disponível no projeto Google. Para executar o Adapta localmente, instale também o .NET e configure o banco conforme os passos acima. Com a aplicação hospedada, professores acessam pelo navegador.
+
+Em **Nova adaptação**, confirme a extração, selecione TEA, Dislexia ou TDAH e descreva as barreiras observadas, sem identificar o estudante. Com a IA marcada, a aplicação consulta módulos Markdown da base por perfil e orientações do DUA. Envia à API Gemini cada enunciado e instrução com contexto textual e recebe texto, justificativa e código de referência. O sistema resolve a citação no catálogo do projeto. Alternativas, materiais de apoio e vínculos visuais permanecem na folha. Ajustes de tipografia e espaçamento são feitos pelo renderizador.
+
+O professor pode autorizar um ajuste de complexidade para uma questão textual pelo número revisado. Em itens com algarismos, o modelo indica pontos de quebra de linha entre trechos literais. O sistema monta o enunciado com as palavras e os valores originais, inclusive quando há autorização. Esse cuidado evita que a reformulação de um problema acrescente o resultado do cálculo. Confira gabarito, equivalência pedagógica e referências no comparativo antes da aprovação. O modelo pode errar e não interpreta imagens. Falha do modelo interrompe a geração sem salvar uma versão parcial. A versão de apresentação por regras continua disponível ao desmarcar a opção de IA.
 
 ## Limitações atuais
 
@@ -126,18 +136,26 @@ Ainda não há API, chave, modelo generativo ou RAG integrado à aplicação. At
 dotnet test tests/Adapta.Tests
 ```
 
+Para incluir o teste com geração real, configure a chave do Gemini e execute:
+
+```powershell
+$env:ADAPTA_TESTAR_GEMINI = '1'
+dotnet test tests/Adapta.Tests
+```
+
+O teste usa uma questão fictícia, um banco LocalDB temporário e o fluxo de upload, geração, aprovação e exportação para os três perfis.
+
 ## Estrutura da solução
 
 ```text
 src/Adapta.Web/       Aplicação ASP.NET Core MVC
 tests/Adapta.Tests/   Testes xUnit
-KnowledgeBase/        Base pedagógica para futura recuperação de conhecimento
+KnowledgeBase/        Base pedagógica consultada na geração
 tools/                 Utilitários do projeto
 ```
 
 ## Próximos passos
 
-- Integrar uma API de IA com revisão obrigatória do professor
-- Implementar recuperação de trechos da base pedagógica
+- Avaliar a equivalência das adaptações com professores
 - Adicionar OCR para documentos escaneados
 - Melhorar a interpretação de fórmulas, imagens e tabelas complexas

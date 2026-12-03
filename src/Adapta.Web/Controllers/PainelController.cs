@@ -26,7 +26,7 @@ public sealed class PainelController(PortalDocenteService portal, AdaptacaoServi
     }
 
     [HttpPost]
-    public async Task<IActionResult> Gerar([Bind("Perfil,DocumentoId,SolicitacaoId,NivelSuporte,LeituraAmpla,GuiaInstrucoes,EspacoResposta,ComandosDiretos")] NovaAdaptacaoViewModel form, CancellationToken ct)
+    public async Task<IActionResult> Gerar([Bind("Perfil,DocumentoId,SolicitacaoId,NivelSuporte,LeituraAmpla,GuiaInstrucoes,EspacoResposta,ComandosDiretos,UsarIa,Necessidades,NumeroAutorizado,AutorizacaoComplexidade")] NovaAdaptacaoViewModel form, CancellationToken ct)
     {
         if (ModelState.IsValid)
         {

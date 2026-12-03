@@ -71,9 +71,9 @@ public sealed class PortalFixture : IAsyncLifetime
         throw new InvalidOperationException("Kestrel não iniciou.");
     }
 
-    public async Task<HttpClient> LoginAsync(string matricula, string? senhaEscolhida = null)
+    public async Task<HttpClient> LoginAsync(string matricula, string? senhaEscolhida = null, TimeSpan? timeout = null)
     {
-        var c = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false }) { BaseAddress = Base };
+        var c = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false }) { BaseAddress = Base, Timeout = timeout ?? TimeSpan.FromSeconds(100) };
         using var r = await PostAsync(c, "/Conta/Entrar", "/Conta/Entrar", new() { ["Matricula"] = matricula, ["Senha"] = senhaEscolhida ?? senha });
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
         return c;

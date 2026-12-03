@@ -1,6 +1,6 @@
 # Referências da base pedagógica
 
-Edição documental 2026.11.4. Referências F01–F14 consultadas em 25 nov. 2026. Materiais F15–F17 consultados em 26 nov. 2026. Os códigos identificam as obras ao longo do corpus. O ano corresponde à edição ou à versão da página consultada. A indicação “s. d.” registra ausência de data de publicação confirmada.
+Edição documental 2026.12.1. Referências F01–F14 consultadas em 25 nov. 2026. Materiais F15–F17 consultados em 26 nov. 2026. Os códigos identificam as obras ao longo do corpus. O ano corresponde à edição ou à versão da página consultada. A indicação “s. d.” registra ausência de data de publicação confirmada.
 
 ## Educação inclusiva, autismo e desenho de avaliações
 
@@ -211,6 +211,16 @@ A página descreve provas e recursos digitais no Positivo On, incluindo recursos
 As orientações sobre disposição do texto e estilo de escrita fundamentam opções de espaçamento, alinhamento e clareza. A fonte não mede o efeito desses ajustes na nota de um estudante individual.
 
 [Consultar publicação](https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf?v=1680514568)
+
+<a id="F18"></a>
+
+### F18
+
+**NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE**. *Attention deficit hyperactivity disorder: diagnosis and management*. NICE guideline NG87, 2018. Seção “Environmental modifications”. Consulta em 3 dez. 2026.
+
+**Natureza da fonte** · Diretriz institucional. Apresenta exemplos de ajustes individualizados no ambiente educacional, incluindo instruções por escrito.
+
+[Consultar publicação](https://www.nice.org.uk/guidance/ng87/chapter/recommendations#environmental-modifications)
 
 ## Conferência das fontes
 
